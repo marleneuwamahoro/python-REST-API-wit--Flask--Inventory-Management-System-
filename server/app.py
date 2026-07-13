@@ -30,6 +30,24 @@ def add_item():
 
     return jsonify(new_item), 201
 
+@app.route("/inventory/<int:id>", methods=["PATCH"])
+def update_item(id):
+
+    data = request.get_json()
+
+    item = next((i for i in inventory if i["id"] == id), None)
+
+    if not item:
+        return jsonify({"message": "Not found"}), 404
+
+    if "price" in data:
+        item["price"] = data["price"]
+
+    if "stock" in data:
+        item["stock"] = data["stock"]
+
+    return jsonify(item), 200
+
 
 if __name__ == "__main__":
     app.run(debug=True)
