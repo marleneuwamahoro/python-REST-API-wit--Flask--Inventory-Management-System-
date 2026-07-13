@@ -48,6 +48,18 @@ def update_item(id):
 
     return jsonify(item), 200
 
+@app.route("/inventory/<int:id>", methods=["DELETE"])
+def delete_item(id):
+
+    item = next((i for i in inventory if i["id"] == id), None)
+
+    if not item:
+        return jsonify({"message": "Not found"}), 404
+
+    inventory.remove(item)
+
+    return jsonify({"message": "Deleted"}), 200
+
 
 if __name__ == "__main__":
     app.run(debug=True)
