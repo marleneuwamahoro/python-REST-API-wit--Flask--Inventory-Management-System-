@@ -60,6 +60,11 @@ def delete_item(id):
 
     return jsonify({"message": "Deleted"}), 200
 
+@app.route("/search/<barcode>")
+def search(barcode):
 
+    product = fetch_product(barcode)
+
+    return jsonify(product)
 if __name__ == "__main__":
     app.run(debug=True)
