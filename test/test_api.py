@@ -1,5 +1,4 @@
-from app import app
-
+from server.app import app
 
 def test_get_inventory():
 

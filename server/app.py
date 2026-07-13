@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
-from inventory import inventory
-from api import fetch_product
+from server.inventory import inventory
+from server.api import fetch_product
 app = Flask(__name__)
 
 @app.route("/")
@@ -29,7 +29,14 @@ def add_item():
     inventory.append(new_item)
 
     return jsonify(new_item), 201
+@app.route("/inventory/<int:id>", methods=["GET"])
+def get_item(id):
+    item = next((i for i in inventory if i["id"] == id), None)
 
+    if item:
+        return jsonify(item), 200
+
+    return jsonify({"message": "Item not found"}), 404
 @app.route("/inventory/<int:id>", methods=["PATCH"])
 def update_item(id):
 

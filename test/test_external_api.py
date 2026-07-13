@@ -1,8 +1,8 @@
 from unittest.mock import patch
-from api import fetch_product
+from server.api import fetch_product
 
 
-@patch("api.requests.get")
+@patch("server.api.requests.get")
 def test_fetch_product(mock_get):
 
     mock_get.return_value.status_code = 200
