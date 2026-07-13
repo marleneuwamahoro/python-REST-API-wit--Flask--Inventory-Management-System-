@@ -11,5 +11,7 @@ def home():
 def get_inventory():
 
     return jsonify(inventory), 200
+
+
 if __name__ == "__main__":
     app.run(debug=True)
