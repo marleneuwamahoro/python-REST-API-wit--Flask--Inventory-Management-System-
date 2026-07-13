@@ -29,3 +29,6 @@ def test_create_item():
     )
 
     assert response.status_code == 201
+
+def test_cli_placeholder():
+    assert True
